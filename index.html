@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sean Andrei Lapaz | Portfolio</title>
+    <link rel="icon" href="Blue Freelance Web Developer Personal Logo.png" type="image/x-icon">
+    <!-- Lucide Icons for clean tech visuals -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #070a13;
+            --bg-secondary: #0f1423;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #3b82f6;
+            --accent-rgb: 59, 130, 246;
+            --border: #1e293b;
+            --card-bg: #141b2d;
+            --glass: rgba(15, 20, 35, 0.7);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --accent-rgb: 37, 99, 235;
+            --border: #e2e8f0;
+            --card-bg: #f1f5f9;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Scroll Animation Classes --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 0.6rem;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.2);
+        }
+
+        /* --- Main Layout --- */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 9rem 2rem 4rem 2rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 8rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-section {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .typing-container {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            min-height: 2rem;
+        }
+
+        .hero-text .location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- Profile Image Hover Effect --- */
+        .profile-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            transform: scale(1);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+        }
+
+        .profile-container:hover .profile-image {
+            transform: scale(1.04) rotate(1deg);
+            border-color: var(--accent);
+        }
+
+        .profile-container::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 2px solid var(--accent);
+            border-radius: 32px;
+            opacity: 0.2;
+            z-index: -1;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .profile-container:hover::after {
+            opacity: 0.6;
+            transform: scale(1.05);
+        }
+
+        /* --- Section Titles --- */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* --- Skills Grid & Hover Cards --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 8rem;
+        }
+
+        @media (min-width: 640px) {
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .skill-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(var(--accent-rgb), 0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .skill-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .skill-card:hover {
+            border-color: rgba(var(--accent-rgb), 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--accent);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* --- Updated Featured Showcase Card --- */
+        .featured-project {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--card-bg));
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 24px;
+            margin-bottom: 8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .featured-project {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .project-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            flex-shrink: 0;
+        }
+
+        .project-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.6);
+        }
+
+        /* --- Interactive Modal Window --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 24px;
+            max-width: 650px;
+            width: 100%;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body h4 {
+            color: var(--accent);
+            margin: 1.5rem 0 0.4rem 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-body p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Contact Layout --- */
+        .contact-section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .contact-grid {
+                flex-direction: row;
+                gap: 3rem;
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            border-color: var(--border);
+            background-color: var(--card-bg);
+            color: var(--accent);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">&lt;Sean /&gt;</a>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i data-lucide="sun" id="themeIcon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section reveal">
+            <div class="hero-text">
+                <h1>Sean Andrei Lapaz</h1>
+                <div class="typing-container" id="typing-text"></div>
+                <div class="location">
+                    <i data-lucide="map-pin" size="18"></i>
+                    Lapu-Lapu City, Cebu, Philippines
+                </div>
+            </div>
+            <div class="profile-container">
+                <img src="profile.jpg" alt="Sean Andrei Lapaz Profile Picture" class="profile-image">
+            </div>
+        </section>
+
+        <!-- Core Concentration Showcase Card -->
+        <section id="featured" class="reveal">
+            <div class="featured-project">
+                <div>
+                    <span style="color: var(--accent); font-weight:600; text-transform: uppercase; font-size:0.85rem; letter-spacing:1px;">Core Concentration</span>
+                    <h2 style="margin-top: 0.25rem; font-size: 1.65rem;">Web & Systems Development (Student Developer)</h2>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem; max-width: 650px;">Building academic and personal projects using web technologies and C# applications, with a focus on learning system logic, database integration, and clean user interfaces.</p>
+                </div>
+                <button class="project-btn" id="openModalBtn">
+                    Explore Stack Details <i data-lucide="layers" size="16"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Technical Competency Section -->
+        <section id="skills" class="reveal">
+            <h2 class="section-title">Technical Competence</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3><i data-lucide="code-2" size="20"></i> Programming & Web Engineering</h3>
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">C#</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3><i data-lucide="database" size="20"></i> Database Systems</h3>
+                    <div class="tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">SSMS</span>
+                        <span class="tag">Firebase (Basic)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section reveal">
+            <h2 class="section-title" style="margin-bottom: 1rem; display:block;">Let's Build Something Together</h2>
+            <p style="color: var(--text-secondary); max-width:500px; margin: 0 auto;">Currently open to internship opportunities, student-developer tracks, and technical collaborations.</p>
+            <div class="contact-grid">
+                <a href="tel:09958822527" class="contact-item">
+                    <i data-lucide="phone" size="18"></i>
+                    0995-882-2527
+                </a>
+                <a href="mailto:seanlapaz227@gmail.com" class="contact-item">
+                    <i data-lucide="mail" size="18"></i>
+                    seanlapaz227@gmail.com
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Architecture & Focus Details Modal -->
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModalBtn">
+                <i data-lucide="x" size="24"></i>
+            </button>
+            <div class="modal-body">
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">Web & Systems Methodology</h3>
+                <p style="color: var(--text-secondary); line-height:1.5;">An overview of how I break down educational blueprints and personal application designs from system logic up to interface layer deployment.</p>
+                
+                <h4><i data-lucide="graduation-cap" size="16" style="color:var(--accent);"></i> Academic Foundations (UCLM)</h4>
+                <p>Introduced to core software structures at the University of Cebu Lapu-Lapu and Mandaue, establishing Java as my initial programming language. This background solidifies my approach to object-oriented programming, data structures, and foundational engineering principles.</p>
+
+                <h4><i data-lucide="globe" size="16" style="color:var(--accent);"></i> Modern Web Ecosystems</h4>
+                <p>Developing lightweight, dynamic web interfaces across both modern client styles and backend execution pathways. Structuring interactive views using HTML, CSS, and JavaScript, while managing server scripting and request loops with PHP.</p>
+                
+                <h4><i data-lucide="terminal" size="16" style="color:var(--accent);"></i> Desktop Systems & C# Architecture</h4>
+                <p>Translating concrete program instructions into working software routines. Focusing on standard object behavior patterns, clean control processing paths, and solid operational stability inside standalone applications.</p>
+                
+                <h4><i data-lucide="database" size="16" style="color:var(--accent);"></i> Relational Database Integration</h4>
+                <p>Structuring relational constraints effectively using MySQL engines alongside key query pathways. Designing schemas that enforce data integrity rules while providing lightweight data mapping interfaces for scripts.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; <script>document.write(new Date().getFullYear())</script> Sean Andrei Lapaz. Rendered cleanly.</p>
+    </footer>
+
+    <script>
+        // Init Lucide System Icons
+        lucide.createIcons();
+
+        // --- Typing Animation Logic ---
+        const phrases = ["Information Technology Student", "Web & Systems Developer", "Photo and Video Editor", "UI/UX Designer"];
+        let phraseIdx = 0;
+        let letterIdx = 0;
+        const targetContainer = document.getElementById("typing-text");
+
+        function typeEffect() {
+            if (letterIdx < phrases[phraseIdx].length) {
+                targetContainer.textContent += phrases[phraseIdx].charAt(letterIdx);
+                letterIdx++;
+                setTimeout(typeEffect, 70);
+            } else {
+                setTimeout(eraseEffect, 2000);
+            }
+        }
+
+        function eraseEffect() {
+            if (letterIdx > 0) {
+                targetContainer.textContent = phrases[phraseIdx].substring(0, letterIdx - 1);
+                letterIdx--;
+                setTimeout(eraseEffect, 40);
+            } else {
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                setTimeout(typeEffect, 400);
+            }
+        }
+        document.addEventListener("DOMContentLoaded", () => setTimeout(typeEffect, 500));
+
+
+        // --- Scroll Reveal/Loading Animation Engine ---
+        function checkReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 80;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkReveal);
+        window.addEventListener('load', checkReveal);
+
+
+        // --- Interactive Modal Mechanism ---
+        const modal = document.getElementById('infoModal');
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        openModalBtn.addEventListener('click', () => modal.classList.add('active'));
+        closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal) modal.classList.remove('active');
+        });
+
+
+        // --- Light/Dark Theme Controller ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        const currentSavedTheme = localStorage.getItem('theme') || 
+            (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        
+        document.documentElement.setAttribute('data-theme', currentSavedTheme);
+        toggleIconRender(currentSavedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const activeTheme = document.documentElement.getAttribute('data-theme');
+            const targetedTheme = activeTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', targetedTheme);
+            localStorage.setItem('theme', targetedTheme);
+            toggleIconRender(targetedTheme);
+        });
+
+        function toggleIconRender(theme) {
+            themeIcon.setAttribute('data-lucide', theme === 'light' ? 'moon' : 'sun');
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
